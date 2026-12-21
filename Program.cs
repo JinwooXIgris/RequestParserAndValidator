@@ -35,4 +35,9 @@ while (true)
         Console.WriteLine($"Unexpected error: {ex.Message}");
         ErrorLogger.LogError(input, ex);
     }
+    finally
+    {
+        Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] Request completed.");
+        Console.ResetColor();
+    }
 }
