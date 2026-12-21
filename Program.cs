@@ -1,6 +1,8 @@
 ﻿using RequestParserAndValidator.Services;
 using RequestParser = RequestParserAndValidator.Services.RequestParserAndValidator;
 
+var categoryRoot = CategoryTreeService.BuildSampleTree();
+
 while (true)
 {
     Console.Write("> ");
@@ -13,6 +15,12 @@ while (true)
     {
         var request = RequestParser.Parse(input);
         RequestValidator.Validate(request);
+
+        if (request.Method == "GET" && request.Path == "/categories")
+        {
+            CategoryTreeService.PrintCategories(categoryRoot);
+            continue;
+        }
 
         Console.WriteLine($"Method: {request.Method}");
         Console.WriteLine($"Path:   {request.Path}");
