@@ -2,6 +2,8 @@
 using RequestParser = RequestParserAndValidator.Services.RequestParserAndValidator;
 
 var categoryRoot = CategoryTreeService.BuildSampleTree();
+var inventory = new InventoryService();
+var router = new RequestRouter(inventory, categoryRoot);
 
 while (true)
 {
@@ -15,17 +17,7 @@ while (true)
     {
         var request = RequestParser.Parse(input);
         RequestValidator.Validate(request);
-
-        if (request.Method == "GET" && request.Path == "/categories")
-        {
-            CategoryTreeService.PrintCategories(categoryRoot);
-            continue;
-        }
-
-        Console.WriteLine($"Method: {request.Method}");
-        Console.WriteLine($"Path:   {request.Path}");
-        foreach (var kv in request.Parameters)
-            Console.WriteLine($"  {kv.Key} = {kv.Value}");
+        router.Route(request);
     }
     catch (ArgumentException ex)
     {
